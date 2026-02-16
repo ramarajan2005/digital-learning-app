@@ -1,7 +1,9 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
-import { Bell, Search } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { FacultySidebar } from "@/components/FacultySidebar";
+import { Bell, Search, LogOut } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 const pageTitles: Record<string, string> = {
   "/": "Dashboard",
@@ -10,18 +12,31 @@ const pageTitles: Record<string, string> = {
   "/analytics": "Analytics",
   "/reports": "Reports",
   "/notifications": "Notifications",
+  "/faculty": "Faculty Dashboard",
+  "/faculty/courses": "Course Management",
+  "/faculty/assessments": "Assessment Management",
+  "/faculty/analytics": "Analytics",
+  "/faculty/reports": "Reports",
+  "/faculty/notifications": "Notifications",
   "/users": "User Management",
   "/settings": "Settings",
 };
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { role, user, logout } = useAuth();
   const pageTitle = pageTitles[location.pathname] || "Dashboard";
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full">
-        <AppSidebar />
+        {role === "faculty" ? <FacultySidebar /> : <AppSidebar />}
         <div className="flex-1 flex flex-col min-w-0">
           {/* Top Bar */}
           <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b border-border bg-card/80 backdrop-blur-sm px-4 lg:px-6">
@@ -45,8 +60,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 </span>
               </button>
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold">
-                JS
+                {user?.initials || "U"}
               </div>
+              <button
+                onClick={handleLogout}
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                title="Logout"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
             </div>
           </header>
 

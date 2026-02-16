@@ -11,7 +11,8 @@ import {
   LogOut,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   Sidebar,
   SidebarContent,
@@ -41,8 +42,15 @@ const adminItems = [
 
 export function AppSidebar() {
   const location = useLocation();
+  const navigate = useNavigate();
   const { state } = useSidebar();
+  const { user, logout } = useAuth();
   const collapsed = state === "collapsed";
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   return (
     <Sidebar collapsible="icon" className="border-r-0">
@@ -139,20 +147,20 @@ export function AppSidebar() {
       <SidebarFooter className="border-t border-sidebar-border p-3">
         <div className="flex items-center gap-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-sidebar-accent text-sidebar-accent-foreground text-xs font-semibold shrink-0">
-            JS
+            {user?.initials || "JS"}
           </div>
           {!collapsed && (
             <div className="flex flex-1 flex-col min-w-0">
               <span className="text-xs font-medium text-sidebar-accent-foreground truncate">
-                John Student
+                {user?.name || "Student"}
               </span>
               <span className="text-[10px] text-sidebar-foreground/50 truncate">
-                john@university.edu
+                {user?.email || "student@university.edu"}
               </span>
             </div>
           )}
           {!collapsed && (
-            <button className="text-sidebar-foreground/40 hover:text-sidebar-accent-foreground transition-colors">
+            <button onClick={handleLogout} className="text-sidebar-foreground/40 hover:text-sidebar-accent-foreground transition-colors">
               <LogOut className="h-4 w-4" />
             </button>
           )}

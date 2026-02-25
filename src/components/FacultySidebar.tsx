@@ -9,6 +9,7 @@ import {
   FileText,
   Users,
   LogOut,
+  Award,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -30,6 +31,7 @@ const mainItems = [
   { title: "Dashboard", url: "/faculty", icon: LayoutDashboard },
   { title: "Courses", url: "/faculty/courses", icon: BookOpen },
   { title: "Assessments", url: "/faculty/assessments", icon: ClipboardCheck },
+  { title: "Grades", url: "/faculty/grades", icon: Award },
   { title: "Analytics", url: "/faculty/analytics", icon: BarChart3 },
   { title: "Reports", url: "/faculty/reports", icon: FileText },
   { title: "Notifications", url: "/faculty/notifications", icon: Bell },
@@ -85,11 +87,10 @@ export function FacultySidebar() {
                       <NavLink
                         to={item.url}
                         end
-                        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all duration-200 ${
-                          isActive
-                            ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-                            : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
-                        }`}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all duration-200 ${isActive
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                          : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+                          }`}
                         activeClassName=""
                       >
                         <item.icon className="h-4 w-4 shrink-0" />
@@ -117,11 +118,10 @@ export function FacultySidebar() {
                       <NavLink
                         to={item.url}
                         end
-                        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all duration-200 ${
-                          isActive
-                            ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-                            : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
-                        }`}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all duration-200 ${isActive
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                          : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+                          }`}
                         activeClassName=""
                       >
                         <item.icon className="h-4 w-4 shrink-0" />

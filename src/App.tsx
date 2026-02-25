@@ -9,10 +9,15 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import FacultyDashboard from "./pages/FacultyDashboard";
 import Courses from "./pages/Courses";
+import CourseDetail from "./pages/CourseDetail";
 import Assessments from "./pages/Assessments";
 import Analytics from "./pages/Analytics";
 import Reports from "./pages/Reports";
 import Notifications from "./pages/Notifications";
+import Students from "./pages/Students";
+import Settings from "./pages/Settings";
+import Users from "./pages/Users";
+import Grades from "./pages/Grades";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,18 +39,25 @@ function AppRoutes() {
       {/* Student routes */}
       <Route path="/" element={<ProtectedRoute allowedRole="student"><AppLayout><Dashboard /></AppLayout></ProtectedRoute>} />
       <Route path="/courses" element={<ProtectedRoute allowedRole="student"><AppLayout><Courses /></AppLayout></ProtectedRoute>} />
+      <Route path="/course/:id" element={<ProtectedRoute><AppLayout><CourseDetail /></AppLayout></ProtectedRoute>} />
       <Route path="/assessments" element={<ProtectedRoute allowedRole="student"><AppLayout><Assessments /></AppLayout></ProtectedRoute>} />
+      <Route path="/grades" element={<ProtectedRoute allowedRole="student"><AppLayout><Grades /></AppLayout></ProtectedRoute>} />
       <Route path="/analytics" element={<ProtectedRoute allowedRole="student"><AppLayout><Analytics /></AppLayout></ProtectedRoute>} />
       <Route path="/reports" element={<ProtectedRoute allowedRole="student"><AppLayout><Reports /></AppLayout></ProtectedRoute>} />
       <Route path="/notifications" element={<ProtectedRoute allowedRole="student"><AppLayout><Notifications /></AppLayout></ProtectedRoute>} />
+      <Route path="/settings" element={<ProtectedRoute><AppLayout><Settings /></AppLayout></ProtectedRoute>} />
+      <Route path="/users" element={<ProtectedRoute allowedRole="student"><AppLayout><Users /></AppLayout></ProtectedRoute>} />
 
       {/* Faculty routes */}
       <Route path="/faculty" element={<ProtectedRoute allowedRole="faculty"><AppLayout><FacultyDashboard /></AppLayout></ProtectedRoute>} />
       <Route path="/faculty/courses" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Courses /></AppLayout></ProtectedRoute>} />
+
       <Route path="/faculty/assessments" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Assessments /></AppLayout></ProtectedRoute>} />
+      <Route path="/faculty/grades" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Grades /></AppLayout></ProtectedRoute>} />
       <Route path="/faculty/analytics" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Analytics /></AppLayout></ProtectedRoute>} />
       <Route path="/faculty/reports" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Reports /></AppLayout></ProtectedRoute>} />
       <Route path="/faculty/notifications" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Notifications /></AppLayout></ProtectedRoute>} />
+      <Route path="/faculty/students" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Students /></AppLayout></ProtectedRoute>} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>

@@ -1,80 +1,25 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { BookOpen, Clock, Users, Star, Search, Filter } from "lucide-react";
 
-const courses = [
-  {
-    id: 1,
-    title: "Machine Learning Fundamentals",
-    instructor: "Dr. Sarah Smith",
-    category: "AI/ML",
-    progress: 72,
-    duration: "12 weeks",
-    students: 245,
-    rating: 4.8,
-    image: "🤖",
-  },
-  {
-    id: 2,
-    title: "Data Structures & Algorithms",
-    instructor: "Prof. Michael Johnson",
-    category: "CS Core",
-    progress: 45,
-    duration: "10 weeks",
-    students: 312,
-    rating: 4.9,
-    image: "🧮",
-  },
-  {
-    id: 3,
-    title: "Business Analytics",
-    instructor: "Dr. Emily Lee",
-    category: "Business",
-    progress: 88,
-    duration: "8 weeks",
-    students: 189,
-    rating: 4.7,
-    image: "📊",
-  },
-  {
-    id: 4,
-    title: "Cloud Computing Essentials",
-    instructor: "Prof. James Davis",
-    category: "Infrastructure",
-    progress: 30,
-    duration: "10 weeks",
-    students: 167,
-    rating: 4.6,
-    image: "☁️",
-  },
-  {
-    id: 5,
-    title: "Cybersecurity Principles",
-    instructor: "Dr. Lisa Wang",
-    category: "Security",
-    progress: 15,
-    duration: "12 weeks",
-    students: 198,
-    rating: 4.8,
-    image: "🔐",
-  },
-  {
-    id: 6,
-    title: "Web Development with React",
-    instructor: "Prof. Alex Turner",
-    category: "Web Dev",
-    progress: 60,
-    duration: "8 weeks",
-    students: 278,
-    rating: 4.9,
-    image: "⚛️",
-  },
-];
+import { courses } from "@/data/mockCourses";
 
-const categories = ["All", "AI/ML", "CS Core", "Business", "Infrastructure", "Security", "Web Dev"];
+const categories = ["All", "AI/ML", "CS Core", "Business", "Infrastructure", "Security", "Web Dev", "Mech", "EEE", "ECE", "Aero"];
 
 const Courses = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredCourses = courses.filter((course) => {
+    const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      course.instructor.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = selectedCategory === "All" || course.category === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -90,6 +35,8 @@ const Courses = () => {
             <input
               type="text"
               placeholder="Search courses..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               className="bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none w-40"
             />
           </div>
@@ -102,64 +49,75 @@ const Courses = () => {
 
       {/* Category Chips */}
       <div className="flex flex-wrap gap-2">
-        {categories.map((cat, i) => (
-          <button
-            key={cat}
-            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-              i === 0
-                ? "gradient-primary text-primary-foreground"
-                : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
+        {categories.map((cat) => {
+          const isSelected = selectedCategory === cat;
+          return (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${isSelected
+                  ? "gradient-primary text-primary-foreground shadow-sm"
+                  : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
       </div>
 
       {/* Courses Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {courses.map((course) => (
-          <Card
-            key={course.id}
-            className="shadow-card border-border/50 hover:shadow-elevated transition-all duration-300 cursor-pointer group overflow-hidden"
-          >
-            <div className="h-32 gradient-primary flex items-center justify-center text-4xl group-hover:scale-105 transition-transform duration-300">
-              {course.image}
-            </div>
-            <CardContent className="p-4 space-y-3">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
-                  {course.title}
-                </h3>
-                <Badge variant="secondary" className="text-[10px] shrink-0">
-                  {course.category}
-                </Badge>
+        {filteredCourses.map((course) => (
+          <Link key={course.id} to={`/course/${course.id}`} className="block h-full">
+            <Card className="shadow-card border-border/50 hover:shadow-elevated transition-all duration-300 cursor-pointer group overflow-hidden h-full">
+              <div className="h-32 gradient-primary flex items-center justify-center text-4xl group-hover:scale-105 transition-transform duration-300">
+                {course.image}
               </div>
-              <p className="text-xs text-muted-foreground">{course.instructor}</p>
-              <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <Clock className="h-3 w-3" />
-                  {course.duration}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Users className="h-3 w-3" />
-                  {course.students}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Star className="h-3 w-3 text-accent" />
-                  {course.rating}
-                </span>
-              </div>
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs">
-                  <span className="text-muted-foreground">Progress</span>
-                  <span className="font-medium text-foreground">{course.progress}%</span>
+              <CardContent className="p-4 space-y-3 flex flex-col justify-between h-[calc(100%-8rem)]">
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <h3 className="text-sm font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
+                      {course.title}
+                    </h3>
+                    <Badge variant="secondary" className="text-[10px] shrink-0">
+                      {course.category}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{course.instructor}</p>
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground mt-2">
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      {course.duration}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Users className="h-3 w-3" />
+                      {course.students}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Star className="h-3 w-3 text-accent" />
+                      {course.rating}
+                    </span>
+                  </div>
                 </div>
-                <Progress value={course.progress} className="h-1.5" />
-              </div>
-            </CardContent>
-          </Card>
+                <div className="space-y-1 mt-auto">
+                  <div className="flex justify-between text-xs">
+                    <span className="text-muted-foreground">Progress</span>
+                    <span className="font-medium text-foreground">{course.progress}%</span>
+                  </div>
+                  <Progress value={course.progress} className="h-1.5" />
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         ))}
+        {filteredCourses.length === 0 && (
+          <div className="col-span-full py-12 flex flex-col items-center justify-center text-muted-foreground">
+            <BookOpen className="h-12 w-12 mb-4 opacity-20" />
+            <p className="text-lg font-medium">No courses found</p>
+            <p className="text-sm">Try adjusting your search or category filter.</p>
+          </div>
+        )}
       </div>
     </div>
   );

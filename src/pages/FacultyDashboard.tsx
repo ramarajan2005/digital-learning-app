@@ -40,26 +40,16 @@ import {
   Pie,
   Cell,
 } from "recharts";
+import { students } from "@/data/mockStudents";
 
 const facultyStats = [
-  { title: "Total Students", value: "248", change: "+12 new", icon: Users, color: "bg-primary/10 text-primary" },
+  { title: "Total Students", value: "500", change: "+42 new", icon: Users, color: "bg-primary/10 text-primary" },
   { title: "Active Courses", value: "6", change: "2 ongoing", icon: BookOpen, color: "bg-info/10 text-info" },
   { title: "Avg. Class Score", value: "76%", change: "+4% vs last sem", icon: TrendingUp, color: "bg-success/10 text-success" },
   { title: "At-Risk Students", value: "18", change: "Need attention", icon: AlertTriangle, color: "bg-destructive/10 text-destructive" },
 ];
 
-const students = [
-  { id: 1, name: "Alice Johnson", email: "alice@uni.edu", course: "Machine Learning", department: "CS", year: "3rd", score: 92, status: "Excellent", attendance: 96 },
-  { id: 2, name: "Bob Williams", email: "bob@uni.edu", course: "Data Structures", department: "CS", year: "2nd", score: 78, status: "Good", attendance: 88 },
-  { id: 3, name: "Clara Davis", email: "clara@uni.edu", course: "Business Analytics", department: "Business", year: "3rd", score: 85, status: "Good", attendance: 92 },
-  { id: 4, name: "David Lee", email: "david@uni.edu", course: "Cloud Computing", department: "CS", year: "4th", score: 45, status: "At Risk", attendance: 62 },
-  { id: 5, name: "Eva Martinez", email: "eva@uni.edu", course: "Machine Learning", department: "CS", year: "3rd", score: 88, status: "Excellent", attendance: 94 },
-  { id: 6, name: "Frank Chen", email: "frank@uni.edu", course: "Data Structures", department: "CS", year: "2nd", score: 52, status: "At Risk", attendance: 70 },
-  { id: 7, name: "Grace Kim", email: "grace@uni.edu", course: "Business Analytics", department: "Business", year: "3rd", score: 91, status: "Excellent", attendance: 98 },
-  { id: 8, name: "Henry Patel", email: "henry@uni.edu", course: "Cloud Computing", department: "CS", year: "4th", score: 67, status: "Average", attendance: 80 },
-  { id: 9, name: "Iris Thompson", email: "iris@uni.edu", course: "Machine Learning", department: "CS", year: "3rd", score: 73, status: "Average", attendance: 84 },
-  { id: 10, name: "Jake Robinson", email: "jake@uni.edu", course: "Business Analytics", department: "Business", year: "2nd", score: 58, status: "At Risk", attendance: 68 },
-];
+
 
 const coursePerformance = [
   { course: "ML", avg: 84, students: 65 },
@@ -193,6 +183,10 @@ const FacultyDashboard = () => {
                 <SelectItem value="Data Structures">Data Structures</SelectItem>
                 <SelectItem value="Business Analytics">Business Analytics</SelectItem>
                 <SelectItem value="Cloud Computing">Cloud Computing</SelectItem>
+                <SelectItem value="Software Engineering">Software Engineering</SelectItem>
+                <SelectItem value="Cybersecurity">Cybersecurity</SelectItem>
+                <SelectItem value="Artificial Intelligence">Artificial Intelligence</SelectItem>
+                <SelectItem value="Information Systems">Information Systems</SelectItem>
               </SelectContent>
             </Select>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
@@ -220,6 +214,12 @@ const FacultyDashboard = () => {
                 <SelectItem value="all">All Depts</SelectItem>
                 <SelectItem value="CS">CS</SelectItem>
                 <SelectItem value="Business">Business</SelectItem>
+                <SelectItem value="IT">IT</SelectItem>
+                <SelectItem value="Data Science">Data Science</SelectItem>
+                <SelectItem value="Mech">Mech</SelectItem>
+                <SelectItem value="EEE">EEE</SelectItem>
+                <SelectItem value="ECE">ECE</SelectItem>
+                <SelectItem value="Aero">Aero</SelectItem>
               </SelectContent>
             </Select>
           </div>

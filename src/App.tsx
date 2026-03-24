@@ -16,9 +16,11 @@ import Reports from "./pages/Reports";
 import Notifications from "./pages/Notifications";
 import Students from "./pages/Students";
 import Settings from "./pages/Settings";
+import Fees from "./pages/Fees";
 import Users from "./pages/Users";
 import Grades from "./pages/Grades";
 import NotFound from "./pages/NotFound";
+import StudentFees from "./pages/StudentFees";
 
 const queryClient = new QueryClient();
 
@@ -47,6 +49,7 @@ function AppRoutes() {
       <Route path="/notifications" element={<ProtectedRoute allowedRole="student"><AppLayout><Notifications /></AppLayout></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><AppLayout><Settings /></AppLayout></ProtectedRoute>} />
       <Route path="/users" element={<ProtectedRoute allowedRole="student"><AppLayout><Users /></AppLayout></ProtectedRoute>} />
+      <Route path="/fees" element={<ProtectedRoute allowedRole="student"><AppLayout><StudentFees /></AppLayout></ProtectedRoute>} />
 
       {/* Faculty routes */}
       <Route path="/faculty" element={<ProtectedRoute allowedRole="faculty"><AppLayout><FacultyDashboard /></AppLayout></ProtectedRoute>} />
@@ -58,6 +61,7 @@ function AppRoutes() {
       <Route path="/faculty/reports" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Reports /></AppLayout></ProtectedRoute>} />
       <Route path="/faculty/notifications" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Notifications /></AppLayout></ProtectedRoute>} />
       <Route path="/faculty/students" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Students /></AppLayout></ProtectedRoute>} />
+      <Route path="/faculty/fees" element={<ProtectedRoute allowedRole="faculty"><AppLayout><Fees /></AppLayout></ProtectedRoute>} />
 
       <Route path="*" element={<NotFound />} />
     </Routes>

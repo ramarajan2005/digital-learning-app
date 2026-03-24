@@ -100,7 +100,7 @@ const recentScores = [
 ];
 
 const Dashboard = () => {
-  const { user } = useAuth();
+  const { user, role } = useAuth();
   const [greeting, setGreeting] = useState("Welcome back");
 
   useEffect(() => {
@@ -124,7 +124,7 @@ const Dashboard = () => {
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
         <div className="z-10 relative">
           <h2 className="text-3xl font-display font-bold text-foreground">
-            {greeting}, {user?.name?.split(" ")[0] || "John"}! 👋
+            {greeting}, {user?.name?.split(" ")[0] || "ramarajan"}! 👋
           </h2>
           <p className="text-muted-foreground mt-2 text-sm max-w-md">
             You are on a 4-day study streak. You have <span className="font-semibold text-foreground">3 pending assignments</span> and <span className="font-semibold text-foreground">1 quiz</span> this week. Let's get to work!
@@ -278,98 +278,102 @@ const Dashboard = () => {
         </Card>
 
         {/* Upcoming Tasks */}
-        <Card className="shadow-card border-border/50 overflow-hidden">
+        {role !== "faculty" && (
+          <Card className="shadow-card border-border/50 overflow-hidden">
+            <CardHeader className="pb-3 bg-muted/10 border-b">
+              <CardTitle className="text-sm font-semibold text-foreground flex items-center justify-between">
+                Upcoming Tasks
+                <Link to="/assessments" className="text-xs text-primary font-medium hover:underline flex items-center gap-1">
+                  View tracker <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="divide-y divide-border">
+                {upcomingTasks.map((task) => (
+                  <div
+                    key={task.title}
+                    className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 hover:bg-muted/10 transition-colors"
+                  >
+                    <div className="flex items-center gap-4 flex-1">
+                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl shrink-0 border ${task.urgent ? "bg-destructive/5 border-destructive/20 text-destructive" : "bg-primary/5 border-primary/20 text-primary"}`}>
+                        <ClipboardCheck className="h-5 w-5" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-foreground truncate">{task.title}</p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <Badge variant={task.urgent ? "destructive" : "secondary"} className="text-[10px] px-1.5 py-0 h-4">
+                            {task.type}
+                          </Badge>
+                          <span className="text-xs text-muted-foreground whitespace-nowrap">Due: {task.due}</span>
+                        </div>
+                      </div>
+                    </div>
+                    {task.urgent && (
+                      <button className="text-xs font-medium text-destructive hover:bg-destructive/10 px-3 py-1.5 rounded-md transition-colors w-full sm:w-auto text-center border border-destructive/20">
+                        Start Now
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+
+      {/* Score Summary Table */}
+      {role !== "faculty" && (
+        <Card className="shadow-card border-border/50 overflow-hidden mt-6">
           <CardHeader className="pb-3 bg-muted/10 border-b">
             <CardTitle className="text-sm font-semibold text-foreground flex items-center justify-between">
-              Upcoming Tasks
+              Recent Scores
               <Link to="/assessments" className="text-xs text-primary font-medium hover:underline flex items-center gap-1">
-                View tracker <ArrowUpRight className="h-3 w-3" />
+                View all results <ArrowUpRight className="h-3 w-3" />
               </Link>
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
-            <div className="divide-y divide-border">
-              {upcomingTasks.map((task) => (
-                <div
-                  key={task.title}
-                  className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 hover:bg-muted/10 transition-colors"
-                >
-                  <div className="flex items-center gap-4 flex-1">
-                    <div className={`flex h-10 w-10 items-center justify-center rounded-xl shrink-0 border ${task.urgent ? "bg-destructive/5 border-destructive/20 text-destructive" : "bg-primary/5 border-primary/20 text-primary"}`}>
-                      <ClipboardCheck className="h-5 w-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-foreground truncate">{task.title}</p>
-                      <div className="flex items-center gap-2 mt-1">
-                        <Badge variant={task.urgent ? "destructive" : "secondary"} className="text-[10px] px-1.5 py-0 h-4">
-                          {task.type}
-                        </Badge>
-                        <span className="text-xs text-muted-foreground whitespace-nowrap">Due: {task.due}</span>
-                      </div>
-                    </div>
-                  </div>
-                  {task.urgent && (
-                    <button className="text-xs font-medium text-destructive hover:bg-destructive/10 px-3 py-1.5 rounded-md transition-colors w-full sm:w-auto text-center border border-destructive/20">
-                      Start Now
-                    </button>
-                  )}
-                </div>
-              ))}
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm whitespace-nowrap">
+                <thead className="bg-muted/10 text-xs uppercase text-muted-foreground">
+                  <tr>
+                    <th scope="col" className="px-6 py-3 font-medium">Course</th>
+                    <th scope="col" className="px-6 py-3 font-medium">Assessment</th>
+                    <th scope="col" className="px-6 py-3 font-medium">Date</th>
+                    <th scope="col" className="px-6 py-3 font-medium text-right">Score</th>
+                    <th scope="col" className="px-6 py-3 font-medium text-right">Percentage</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {recentScores.map((item, idx) => {
+                    const percentage = Math.round((item.score / item.maxScore) * 100);
+                    let scoreColor = "text-success";
+                    if (percentage < 60) scoreColor = "text-destructive";
+                    else if (percentage < 80) scoreColor = "text-warning";
+
+                    return (
+                      <tr key={idx} className="hover:bg-muted/5 transition-colors">
+                        <td className="px-6 py-4 font-medium text-foreground">{item.course}</td>
+                        <td className="px-6 py-4 text-muted-foreground">{item.exam}</td>
+                        <td className="px-6 py-4 text-muted-foreground">{item.date}</td>
+                        <td className={`px-6 py-4 text-right font-medium ${scoreColor}`}>
+                          {item.score} <span className="text-muted-foreground font-normal">/ {item.maxScore}</span>
+                        </td>
+                        <td className="px-6 py-4 text-right">
+                          <Badge variant={percentage >= 80 ? "default" : percentage >= 60 ? "secondary" : "destructive"} className="font-semibold">
+                            {percentage}%
+                          </Badge>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
             </div>
           </CardContent>
         </Card>
-      </div>
-
-      {/* Score Summary Table */}
-      <Card className="shadow-card border-border/50 overflow-hidden mt-6">
-        <CardHeader className="pb-3 bg-muted/10 border-b">
-          <CardTitle className="text-sm font-semibold text-foreground flex items-center justify-between">
-            Recent Scores
-            <Link to="/assessments" className="text-xs text-primary font-medium hover:underline flex items-center gap-1">
-              View all results <ArrowUpRight className="h-3 w-3" />
-            </Link>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm whitespace-nowrap">
-              <thead className="bg-muted/10 text-xs uppercase text-muted-foreground">
-                <tr>
-                  <th scope="col" className="px-6 py-3 font-medium">Course</th>
-                  <th scope="col" className="px-6 py-3 font-medium">Assessment</th>
-                  <th scope="col" className="px-6 py-3 font-medium">Date</th>
-                  <th scope="col" className="px-6 py-3 font-medium text-right">Score</th>
-                  <th scope="col" className="px-6 py-3 font-medium text-right">Percentage</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {recentScores.map((item, idx) => {
-                  const percentage = Math.round((item.score / item.maxScore) * 100);
-                  let scoreColor = "text-success";
-                  if (percentage < 60) scoreColor = "text-destructive";
-                  else if (percentage < 80) scoreColor = "text-warning";
-
-                  return (
-                    <tr key={idx} className="hover:bg-muted/5 transition-colors">
-                      <td className="px-6 py-4 font-medium text-foreground">{item.course}</td>
-                      <td className="px-6 py-4 text-muted-foreground">{item.exam}</td>
-                      <td className="px-6 py-4 text-muted-foreground">{item.date}</td>
-                      <td className={`px-6 py-4 text-right font-medium ${scoreColor}`}>
-                        {item.score} <span className="text-muted-foreground font-normal">/ {item.maxScore}</span>
-                      </td>
-                      <td className="px-6 py-4 text-right">
-                        <Badge variant={percentage >= 80 ? "default" : percentage >= 60 ? "secondary" : "destructive"} className="font-semibold">
-                          {percentage}%
-                        </Badge>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+      )}
     </div>
   );
 };

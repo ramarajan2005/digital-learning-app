@@ -20,7 +20,7 @@ const Login = () => {
     navigate(role === "faculty" ? "/faculty" : "/");
   };
 
-  const LoginForm = ({ role }: { role: UserRole }) => (
+  const renderLoginForm = (role: UserRole) => (
     <form
       onSubmit={(e) => {
         e.preventDefault();
@@ -118,10 +118,10 @@ const Login = () => {
               </TabsList>
 
               <TabsContent value="student">
-                <LoginForm role="student" />
+                {renderLoginForm("student")}
               </TabsContent>
               <TabsContent value="faculty">
-                <LoginForm role="faculty" />
+                {renderLoginForm("faculty")}
               </TabsContent>
             </Tabs>
           </CardContent>

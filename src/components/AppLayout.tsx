@@ -12,6 +12,7 @@ const pageTitles: Record<string, string> = {
   "/grades": "Grades",
   "/analytics": "Analytics",
   "/reports": "Reports",
+  "/fees": "Fees",
   "/notifications": "Notifications",
   "/faculty": "Faculty Dashboard",
   "/faculty/courses": "Course Management",

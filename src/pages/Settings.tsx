@@ -9,8 +9,8 @@ export default function Settings() {
 
     // Profile State
     const [isEditing, setIsEditing] = useState(false);
-    const [name, setName] = useState(user?.name || "John Doe");
-    const [email, setEmail] = useState(user?.email || "student@university.edu");
+    const [name, setName] = useState(user?.name || "ramarajan s");
+    const [email, setEmail] = useState(user?.email || "ramarajans979@gmail.com");
 
     // Password State
     const [isChangingPassword, setIsChangingPassword] = useState(false);

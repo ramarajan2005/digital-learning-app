@@ -10,6 +10,7 @@ import {
   Users,
   LogOut,
   Award,
+  Receipt,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -34,6 +35,7 @@ const mainItems = [
   { title: "Grades", url: "/grades", icon: Award },
   { title: "Analytics", url: "/analytics", icon: BarChart3 },
   { title: "Reports", url: "/reports", icon: FileText },
+  { title: "Fees", url: "/fees", icon: Receipt },
   { title: "Notifications", url: "/notifications", icon: Bell },
 ];
 
@@ -46,7 +48,7 @@ export function AppSidebar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { state } = useSidebar();
-  const { user, logout } = useAuth();
+  const { user, role, logout } = useAuth();
   const collapsed = state === "collapsed";
 
   const handleLogout = () => {
@@ -80,6 +82,9 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {mainItems.map((item) => {
+                // Hide Assessments for faculty
+                if (role === "faculty" && item.title === "Assessments") return null;
+
                 const isActive = location.pathname === item.url;
                 return (
                   <SidebarMenuItem key={item.title}>

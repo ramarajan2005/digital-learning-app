@@ -9,6 +9,7 @@ export const courses = [
         students: 245,
         rating: 4.8,
         image: "🤖",
+        ytVideo: "https://www.youtube.com/embed/PeM8ZcLVCnE"
     },
     {
         id: 2,
@@ -20,17 +21,19 @@ export const courses = [
         students: 312,
         rating: 4.9,
         image: "🧮",
+        ytVideo: "https://www.youtube.com/embed/8hly31xKli0"
     },
     {
         id: 3,
         title: "Business Analytics",
         instructor: "Dr. Emily Lee",
         category: "Business",
-        progress: 88,
+        progress: 100,
         duration: "8 weeks",
         students: 189,
         rating: 4.7,
         image: "📊",
+        ytVideo: "https://www.youtube.com/embed/xyP15R9g7Kk"
     },
     {
         id: 4,
@@ -42,17 +45,19 @@ export const courses = [
         students: 167,
         rating: 4.6,
         image: "☁️",
+        ytVideo: "https://www.youtube.com/embed/M988_fsOSWo"
     },
     {
         id: 5,
         title: "Cybersecurity Principles",
         instructor: "Dr. Lisa Wang",
         category: "Security",
-        progress: 15,
+        progress: 0,
         duration: "12 weeks",
         students: 198,
         rating: 4.8,
         image: "🔐",
+        ytVideo: "https://www.youtube.com/embed/inWWhwqMZs8"
     },
     {
         id: 6,
@@ -64,17 +69,19 @@ export const courses = [
         students: 278,
         rating: 4.9,
         image: "⚛️",
+        ytVideo: "https://www.youtube.com/embed/bMknfKXIFA8"
     },
     {
         id: 7,
         title: "Software Engineering",
         instructor: "Dr. David Kim",
         category: "CS Core",
-        progress: 10,
+        progress: 0,
         duration: "14 weeks",
         students: 345,
         rating: 4.7,
         image: "💻",
+        ytVideo: "https://www.youtube.com/embed/zOjov-2OZ0E"
     },
     {
         id: 8,
@@ -86,6 +93,7 @@ export const courses = [
         students: 410,
         rating: 4.9,
         image: "🧠",
+        ytVideo: "https://www.youtube.com/embed/ad79nYk2ZNw"
     },
     {
         id: 9,
@@ -97,6 +105,7 @@ export const courses = [
         students: 215,
         rating: 4.5,
         image: "📁",
+        ytVideo: "https://www.youtube.com/embed/HIf23XzRpoI"
     },
     {
         id: 10,
@@ -108,17 +117,19 @@ export const courses = [
         students: 150,
         rating: 4.4,
         image: "🔥",
+        ytVideo: "https://www.youtube.com/embed/8m_1ZkQvuZ8"
     },
     {
         id: 11,
         title: "Fluid Mechanics",
         instructor: "Prof. Daniel Bernoulli",
         category: "Mech",
-        progress: 95,
+        progress: 100,
         duration: "14 weeks",
         students: 130,
         rating: 4.3,
         image: "💧",
+        ytVideo: "https://www.youtube.com/embed/ZIfi2m-n_K0"
     },
     {
         id: 12,
@@ -130,6 +141,7 @@ export const courses = [
         students: 180,
         rating: 4.6,
         image: "⚡",
+        ytVideo: "https://www.youtube.com/embed/VbY8oP-B2_s"
     },
     {
         id: 13,
@@ -141,28 +153,31 @@ export const courses = [
         students: 160,
         rating: 4.5,
         image: "🔋",
+        ytVideo: "https://www.youtube.com/embed/nO84M3XvS5U"
     },
     {
         id: 14,
         title: "Digital Electronics",
         instructor: "Dr. Claude Shannon",
         category: "ECE",
-        progress: 80,
+        progress: 100,
         duration: "8 weeks",
         students: 200,
         rating: 4.8,
         image: "📟",
+        ytVideo: "https://www.youtube.com/embed/XF5HZ8IqM_0"
     },
     {
         id: 15,
         title: "Signals and Systems",
         instructor: "Prof. Joseph Fourier",
         category: "ECE",
-        progress: 5,
+        progress: 0,
         duration: "14 weeks",
         students: 175,
         rating: 4.6,
         image: "📡",
+        ytVideo: "https://www.youtube.com/embed/rAog4V5YMBs"
     },
     {
         id: 16,
@@ -174,6 +189,7 @@ export const courses = [
         students: 110,
         rating: 4.7,
         image: "✈️",
+        ytVideo: "https://www.youtube.com/embed/w_bZ507kE2E"
     },
     {
         id: 17,
@@ -185,5 +201,6 @@ export const courses = [
         students: 95,
         rating: 4.9,
         image: "🚀",
-    },
+        ytVideo: "https://www.youtube.com/embed/8sE4Y6x7pS0"
+    }
 ];

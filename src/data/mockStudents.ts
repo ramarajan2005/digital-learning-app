@@ -36,9 +36,32 @@ export const students = Array.from({ length: 500 }, (_, i) => {
     const attendance = attendanceBase > 100 ? 100 : attendanceBase;
 
     let status = "Average";
-    if (score >= 85) status = "Excellent";
-    else if (score >= 70) status = "Good";
-    else if (score < 60) status = "At Risk";
+    let statusReason = "";
+
+    if (score >= 85) {
+        status = "Excellent";
+        if (attendance >= 90) statusReason = "Student is exceptional in both academic studies and attendance.";
+        else if (attendance >= 75) statusReason = "Student has excellent academic scores despite average attendance.";
+        else statusReason = "Student excels academically but has poor attendance.";
+    }
+    else if (score >= 70) {
+        status = "Good";
+        if (attendance >= 90) statusReason = "Student has good academic scores and maintains excellent attendance.";
+        else if (attendance >= 75) statusReason = "Student maintains a solid balance of good scores and adequate attendance.";
+        else statusReason = "Student's scores are good, but they need to improve their attendance.";
+    }
+    else if (score < 60 || attendance < 75) {
+        status = "At Risk";
+        if (score < 60 && attendance < 75) statusReason = "Student is struggling significantly in both academics and attendance.";
+        else if (score < 60) statusReason = "Student has good attendance but is struggling heavily with academic studies.";
+        else statusReason = "Student has adequate scores but is at risk due to very poor attendance.";
+    }
+    else {
+        // Average
+        if (attendance >= 90) statusReason = "Student has average academic performance despite excellent attendance.";
+        else if (attendance >= 75) statusReason = "Student performs averagely across both academics and attendance.";
+        else statusReason = "Student has average scores but their attendance is starting to slip.";
+    }
 
     return {
         id,
@@ -49,6 +72,7 @@ export const students = Array.from({ length: 500 }, (_, i) => {
         year,
         score,
         status,
-        attendance
+        attendance,
+        statusReason
     };
 });

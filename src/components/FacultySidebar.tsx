@@ -10,6 +10,7 @@ import {
   Users,
   LogOut,
   Award,
+  Receipt,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -39,6 +40,7 @@ const mainItems = [
 
 const adminItems = [
   { title: "Students", url: "/faculty/students", icon: Users },
+  { title: "Fees", url: "/faculty/fees", icon: Receipt },
   { title: "Settings", url: "/settings", icon: Settings },
 ];
 

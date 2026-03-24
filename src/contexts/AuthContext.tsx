@@ -16,7 +16,7 @@ interface AuthContextType extends AuthState {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const mockUsers = {
-  student: { name: "John Student", email: "john@university.edu", initials: "JS" },
+  student: { name: "ramarajan s", email: "ramarajans979@gmail.com", initials: "RS" },
   faculty: { name: "Dr. Sarah Mitchell", email: "s.mitchell@university.edu", initials: "SM" },
 };
 

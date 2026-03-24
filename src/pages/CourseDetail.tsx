@@ -169,6 +169,35 @@ const CourseDetail = () => {
                                         </div>
                                     </DialogContent>
                                 </Dialog>
+
+                                <Dialog>
+                                    <DialogTrigger asChild>
+                                        <button className="w-full text-left flex items-start gap-3 p-3 rounded-lg hover:bg-muted/50 transition-colors group border border-border bg-card">
+                                            <div className="bg-destructive/10 text-destructive p-2 rounded-md group-hover:bg-destructive group-hover:text-destructive-foreground transition-colors">
+                                                <PlayCircle className="h-5 w-5" />
+                                            </div>
+                                            <div>
+                                                <h4 className="font-semibold text-sm group-hover:text-destructive transition-colors">Video Lecture: {courseTitle} Intro</h4>
+                                                <p className="text-xs text-muted-foreground mt-0.5">Watch the introductory YouTube lecture on this topic.</p>
+                                            </div>
+                                            <PlayCircle className="h-4 w-4 ml-auto text-muted-foreground group-hover:text-destructive mt-1" />
+                                        </button>
+                                    </DialogTrigger>
+                                    <DialogContent className="max-w-4xl w-full h-[80vh] flex flex-col p-6">
+                                        <DialogHeader>
+                                            <DialogTitle>{courseTitle} - Video Lecture</DialogTitle>
+                                        </DialogHeader>
+                                        <div className="flex-1 rounded-lg border mt-4 overflow-hidden shadow-card bg-black flex items-center justify-center">
+                                            <iframe
+                                                src={course?.ytVideo || "https://www.youtube.com/embed/M7lc1UVf-VE"}
+                                                className="w-full h-full border-0"
+                                                title="Course Video Lecture"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                allowFullScreen
+                                            />
+                                        </div>
+                                    </DialogContent>
+                                </Dialog>
                             </div>
                         </CardContent>
                     </Card>

@@ -5,6 +5,8 @@ import { Users, Search, Filter, Download, Mail, MoreHorizontal, GraduationCap, A
 import { students } from "@/data/mockStudents";
 import { toast } from "sonner";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Info } from "lucide-react";
 
 export default function Students() {
     const [searchTerm, setSearchTerm] = useState("");
@@ -231,18 +233,32 @@ export default function Students() {
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3">
-                                                <Badge
-                                                    variant="outline"
-                                                    className={
-                                                        student.status === "Excellent" ? "border-success/50 text-success bg-success/10" :
-                                                            student.status === "At Risk" ? "border-destructive/50 text-destructive bg-destructive/10" :
-                                                                student.status === "Good" ? "border-info/50 text-info bg-info/10" :
-                                                                    "border-muted-foreground/50 text-muted-foreground bg-muted/50"
-                                                    }
-                                                >
-                                                    {student.status === "Excellent" && <CheckCircle2 className="w-3 h-3 mr-1" />}
-                                                    {student.status}
-                                                </Badge>
+                                                <Popover>
+                                                    <PopoverTrigger asChild>
+                                                        <div className="cursor-pointer inline-flex title='Click to view details'">
+                                                            <Badge
+                                                                variant="outline"
+                                                                className={
+                                                                    student.status === "Excellent" ? "border-success/50 text-success bg-success/10 hover:bg-success/20" :
+                                                                        student.status === "At Risk" ? "border-destructive/50 text-destructive bg-destructive/10 hover:bg-destructive/20" :
+                                                                            student.status === "Good" ? "border-info/50 text-info bg-info/10 hover:bg-info/20" :
+                                                                                "border-muted-foreground/50 text-muted-foreground bg-muted/50 hover:bg-muted"
+                                                                }
+                                                            >
+                                                                {student.status === "Excellent" && <CheckCircle2 className="w-3 h-3 mr-1" />}
+                                                                {student.status === "At Risk" && <AlertTriangle className="w-3 h-3 mr-1" />}
+                                                                {student.status}
+                                                            </Badge>
+                                                        </div>
+                                                    </PopoverTrigger>
+                                                    <PopoverContent className="w-64 p-3 text-sm rounded-md shadow-md border bg-popover" align="start" sideOffset={5}>
+                                                        <div className="flex items-start gap-2 font-semibold mb-1.5 border-b pb-2 border-border/50">
+                                                            <Info className="h-4 w-4 mt-0.5 text-muted-foreground" />
+                                                            <div>Status Explanation</div>
+                                                        </div>
+                                                        <p className="text-muted-foreground pt-1">{student.statusReason}</p>
+                                                    </PopoverContent>
+                                                </Popover>
                                             </td>
                                             <td className="px-4 py-3 text-center">
                                                 <DropdownMenu>
